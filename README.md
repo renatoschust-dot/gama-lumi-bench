@@ -19,7 +19,11 @@ required except the optional HTTP embedding endpoint you point it at.
 
 All scripts support `--selftest` (offline, deterministic).
 
-## Local run (today, measured)
+## Local run (measured)
+
+> **These are host-local numbers.** They were measured on the operator's machine and move by ~2-4x on a
+> different CPU (a re-run on 2026-12-01 gave 10.793 / 2.905 / 5.433 µs, not 2.885 / 1.506 / 3.111). The script
+> is deterministic in its output shape, not in its microseconds; quote the command, not the digits.
 ```bash
 python3 det_router_bench.py --n 20000
 # {"risk_us_per_call":2.885,"math_us_per_call":1.506,"json_recover_us_per_call":3.111,"money_example":"246.50"}
