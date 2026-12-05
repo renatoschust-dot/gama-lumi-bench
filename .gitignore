@@ -1,2 +1,7 @@
 __pycache__/
 *.jsonl
+
+# build artifacts
+dist/
+build/
+*.egg-info/
