@@ -11,4 +11,4 @@ CERT="$HOME/.ssh/id_efp.lumi.csc.fi-cert.pub"
 echo "== remote =="
 ssh -i "$HOME/.ssh/id_EFP" -o IdentitiesOnly=yes -o CertificateFile="$CERT" \
   -o StrictHostKeyChecking=no ${LUMI_USER:-your-user}@efp.lumi.csc.fi \
-  'hostname; ls -d /project/project_465003647/gama 2>/dev/null; which sbatch' || exit 1
+  'hostname; ls -d /project/project_465003886/gama 2>/dev/null; which sbatch' || exit 1

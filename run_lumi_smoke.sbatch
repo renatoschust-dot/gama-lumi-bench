@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=gama_lumi_smoke
-#SBATCH --account=project_465003647
+#SBATCH --account=project_465003886
 #SBATCH --partition=dev-g
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:mi250:1
 #SBATCH --time=00:10:00
-#SBATCH --output=/project/project_465003647/gama/lumi_pack_out/smoke-%j.out
+#SBATCH --output=/project/project_465003886/gama/lumi_pack_out/smoke-%j.out
 set -uo pipefail
-BASE=/project/project_465003647
+BASE=/project/project_465003886
 KIT=$BASE/gama/lumi_pack
 OUT=$BASE/gama/lumi_pack_out
 mkdir -p "$OUT"

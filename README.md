@@ -1,5 +1,7 @@
 # LUMI — deterministic + retrieval + embedding experiments
 
+> **LUMI policy (26.12.2026):** svi sbatch fajlovi u ovom repou koriste `--account=project_465003886` i `--cpus-per-task=8` (GPU particije isključivo; stari `project_465003647` se više ne koristi).
+
 <p align="center"><img src="assets/logo.svg" width="96" alt="GAMA logo"></p>
 
 [![CI](https://github.com/renatoschust-dot/gama-lumi-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/renatoschust-dot/gama-lumi-bench/actions/workflows/ci.yml)
@@ -36,11 +38,11 @@ EMBED_URL=http://127.0.0.1:8064/v1/embeddings python3 retrieval_eval.py --docs 2
 # 1) copy kit (from Oracle, cert valid)
 scp -i ~/.ssh/id_EFP -o IdentitiesOnly=yes \
   -o CertificateFile=~/.ssh/id_efp.lumi.csc.fi-cert.pub -r ./* \
-  ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003647/gama/lumi_pack/
+  ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003886/gama/lumi_pack/
 
 # 2) GPU smoke (1 GCD) or full bench (4 GCD)
-ssh ... ${LUMI_USER:-your-user}@efp.lumi.csc.fi 'cd /project/project_465003647/gama/lumi_pack && sbatch run_lumi_smoke.sbatch'
-ssh ... ${LUMI_USER:-your-user}@efp.lumi.csc.fi 'cd /project/project_465003647/gama/lumi_pack/bench_v2 && sbatch serve_and_bench.sbatch'
+ssh ... ${LUMI_USER:-your-user}@efp.lumi.csc.fi 'cd /project/project_465003886/gama/lumi_pack && sbatch run_lumi_smoke.sbatch'
+ssh ... ${LUMI_USER:-your-user}@efp.lumi.csc.fi 'cd /project/project_465003886/gama/lumi_pack/bench_v2 && sbatch serve_and_bench.sbatch'
 ```
 Environment: `module load Local-LAIF lumi-aif-singularity-bindings`,
 `SIF=/appl/local/laifs/containers/lumi-multitorch-latest.sif`.

@@ -22,10 +22,10 @@ python3 check_results.py --jsonl /tmp/lumi_bench_selftest.jsonl --expect-n 24 --
 ```bash
 # 1) stigati kit na /project (jednom, sa Oracle)
 rsync -av -e "ssh -i ~/.ssh/id_EFP -o IdentitiesOnly=yes -o CertificateFile=~/.ssh/id_efp.lumi.csc.fi-cert.pub" \
-  /root/gamaos/lumi_bench/ ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003647/gama/bench_v2/
+  /root/gamaos/lumi_bench/ ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003886/gama/bench_v2/
 
 # 2) job (vidi serve_and_bench.sbatch)
-sbatch /project/project_465003647/gama/bench_v2/serve_and_bench.sbatch
+sbatch /project/project_465003886/gama/bench_v2/serve_and_bench.sbatch
 
 # 3) provjera
 python3 check_results.py --jsonl /project/.../out/run1.jsonl --expect-n 1000 --strict --md /project/.../out/table.md

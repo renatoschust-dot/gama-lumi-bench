@@ -15,7 +15,7 @@ Upotreba:
   python3 run_bench.py --selftest
   python3 run_bench.py --mode model  --url http://127.0.0.1:8000 --n 1000 --conc 128
   python3 run_bench.py --mode harness --url http://127.0.0.1:7125 --n 100 --conc 16 --token "$TOK"
-  python3 run_bench.py ... --out /project/project_465003647/gama/out/run1.jsonl --resume
+  python3 run_bench.py ... --out /project/project_465003886/gama/out/run1.jsonl --resume
 """
 import argparse, asyncio, hashlib, json, os, random, re, statistics, sys, time
 

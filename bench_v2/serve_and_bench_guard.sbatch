@@ -1,20 +1,20 @@
 #!/bin/bash
 #SBATCH --job-name=gama_bench_guard
-#SBATCH --account=project_465003647
+#SBATCH --account=project_465003886
 #SBATCH --partition=dev-g
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=56
+#SBATCH --cpus-per-task=8
 #SBATCH --gres=gpu:mi250:4
 #SBATCH --time=01:30:00
-#SBATCH --output=/project/project_465003647/gama/out/bench_v2-%j.out
+#SBATCH --output=/project/project_465003886/gama/out/bench_v2-%j.out
 #SBATCH --signal=B:TERM@300
 
 set -uo pipefail
-BASE=/project/project_465003647
+BASE=/project/project_465003886
 KIT=$BASE/gama/bench_v2
 OUT=$BASE/gama/out
-MODEL=${MODEL:-/scratch/project_465003647/models/qwen25-7b}
+MODEL=${MODEL:-/scratch/project_465003886/models/qwen25-7b}
 PORT=${PORT:-8000}
 N=${N:-1000}
 CONC=${CONC:-128}
@@ -29,7 +29,7 @@ echo "HOST=$(hostname) DATE=$(date -u) MODEL=$MODEL N=$N CONC=$CONC"
 rocm-smi 2>/dev/null | head -20 || true
 
 # 1) vLLM server (4 GCD, TP4). Ako padne, job pada — fallback je TP2.
-srun -n1 --gres=gpu:mi250:4 --cpus-per-task=32 singularity exec -B /scratch:/scratch "$SIF" \
+srun -n1 --gres=gpu:mi250:4 --cpus-per-task=8 singularity exec -B /scratch:/scratch "$SIF" \
   python -m vllm.entrypoints.openai.api_server \
     --model "$MODEL" --host 127.0.0.1 --port "$PORT" \
     --tensor-parallel-size 4 --max-model-len 32768 \
